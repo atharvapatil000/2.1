@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21172a">
+  <title>Letters Happy 2.1 — Our Anniversary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  color-scheme: dark;
+  --pine: #21172a;
+  --cream: #fff0ea;
+  --muted: #d3c3d0;
+  --gold: #efb9c9;
+  --berry: #c35475;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--cream);
+  background: var(--pine);
+  font-family: "DM Sans", sans-serif;
+}
+
+button { font: inherit; }
+
+.scene {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 27px clamp(20px, 5vw, 76px) 22px;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(116, 53, 93, .38), transparent 46%),
+    linear-gradient(145deg, #35203a 0%, #21172a 53%, #191322 100%);
+}
+
+.scene::before, .scene::after {
+  position: absolute;
+  z-index: -1;
+  width: min(38vw, 480px);
+  height: min(38vw, 480px);
+  border: 1px solid rgba(217, 183, 121, .1);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.scene::before { top: 17%; left: -23%; box-shadow: 0 0 0 28px rgba(217,183,121,.018), 0 0 0 56px rgba(217,183,121,.014); }
+.scene::after { right: -24%; bottom: 8%; box-shadow: 0 0 0 28px rgba(217,183,121,.018), 0 0 0 56px rgba(217,183,121,.014); }
+
+.topline, .footer {
+  z-index: 1;
+  display: flex;
+  width: min(100%, 1120px);
+  align-items: center;
+  justify-content: space-between;
+}
+.topline { min-height: 32px; }
+.wordmark { color: var(--cream); font-family: "Playfair Display", serif; font-size: 16px; text-decoration: none; letter-spacing: .01em; }
+.wordmark-star { margin-right: 7px; color: var(--gold); font-family: sans-serif; font-size: 13px; }
+.edition, .footer { color: rgba(247,237,218,.57); font-size: 9px; font-weight: 600; letter-spacing: .19em; }
+.edition span { margin: 0 5px; color: var(--gold); }
+
+.content { z-index: 1; width: 100%; padding: 30px 0 35px; text-align: center; }
+.eyebrow { display: flex; align-items: center; justify-content: center; gap: 13px; color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .24em; }
+.eyebrow-line { width: 24px; height: 1px; background: rgba(217,183,121,.58); }
+h1 { margin: 21px 0 12px; font-family: "Playfair Display", Georgia, serif; font-size: clamp(40px, 6vw, 69px); font-weight: 500; line-height: 1.09; letter-spacing: -.04em; }
+h1 em { color: #d9bd8c; font-weight: 500; }
+.intro { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; letter-spacing: .025em; }
+
+.gift-button { position: relative; display: flex; width: 220px; height: 230px; flex-direction: column; align-items: center; justify-content: flex-start; margin: 12px auto 0; padding: 0; border: 0; color: inherit; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gift-button:focus-visible { outline: 1px solid var(--gold); outline-offset: 8px; border-radius: 5px; }
+.gift-halo { position: absolute; top: 35px; width: 158px; height: 130px; border-radius: 50%; background: rgba(229, 190, 118, .08); filter: blur(25px); transition: background .45s, transform .45s; }
+.gift { position: relative; display: block; width: 150px; height: 145px; margin-top: 17px; transition: transform .45s cubic-bezier(.2,.8,.25,1); }
+.gift-shadow { position: absolute; z-index: -1; right: 10px; bottom: 0; left: 10px; height: 17px; border-radius: 50%; background: rgba(0,0,0,.25); filter: blur(8px); }
+.gift-box { position: absolute; right: 11px; bottom: 10px; left: 11px; height: 91px; overflow: hidden; border: 1px solid rgba(255,225,175,.25); border-radius: 3px 3px 7px 7px; background: linear-gradient(105deg, #aa4267, #d26582 49%, #aa4267); box-shadow: inset 0 0 24px rgba(90,18,50,.19), 0 9px 20px rgba(0,0,0,.16); }
+.gift-box::after { position: absolute; top: 0; right: 0; left: 0; height: 14px; content: ""; background: rgba(255,221,173,.11); }
+.gift-ribbon { position: absolute; z-index: 1; top: 0; bottom: 0; left: 50%; width: 21px; transform: translateX(-50%); background: linear-gradient(90deg, #d4b372, #f0d59b 48%, #c4a05f); box-shadow: 0 0 9px rgba(242,213,155,.12); }
+.gift-lid { position: absolute; z-index: 3; top: 39px; right: 3px; left: 3px; height: 24px; border: 1px solid rgba(255,230,184,.35); border-radius: 4px; background: linear-gradient(100deg, #cf6383, #e17d96 50%, #bf5274); box-shadow: 0 4px 6px rgba(0,0,0,.19); transition: transform .72s cubic-bezier(.18,.8,.2,1), opacity .45s; }
+.gift-lid .gift-ribbon { top: -1px; bottom: -1px; }
+.gift-bow { position: absolute; z-index: 4; top: 11px; left: 50%; width: 60px; height: 35px; transform: translateX(-50%); transition: transform .72s cubic-bezier(.18,.8,.2,1), opacity .4s; }
+.gift-bow i, .gift-bow b { position: absolute; top: 7px; width: 28px; height: 21px; border: 4px solid #dfc181; border-radius: 90% 15% 80% 20%; background: linear-gradient(135deg, #f0d89d, #c2a05f); box-shadow: inset 0 0 0 1px rgba(255,244,208,.23); }
+.gift-bow i { right: 28px; transform: rotate(21deg); }
+.gift-bow b { left: 28px; transform: scaleX(-1) rotate(21deg); }
+.gift-bow::after { position: absolute; top: 17px; left: 24px; width: 12px; height: 12px; border-radius: 50%; background: #e6cd91; content: ""; }
+.gift-sparkle { position: absolute; color: rgba(255,235,193,.72); }
+.sparkle-a { top: 34px; left: 21px; font-size: 11px; }.sparkle-b { right: 20px; bottom: 16px; font-size: 14px; }
+.gift-hint { position: absolute; right: 0; bottom: 12px; left: 0; color: rgba(247,237,218,.59); font-size: 8px; font-weight: 700; letter-spacing: .23em; transition: opacity .3s; }
+.hint-heart { margin: 0 7px; color: #d18b78; font-size: 9px; }
+.gift-button:hover .gift { transform: translateY(-5px) scale(1.025); }
+.gift-button:hover .gift-halo { transform: scale(1.16); background: rgba(229,190,118,.13); }
+
+.surprise { width: min(340px, calc(100vw - 48px)); margin: 2px auto 0; animation: appear .65s both; }
+.surprise[hidden] { display: none; }
+.surprise-title { margin: 0; color: var(--cream); font-family: "Playfair Display", Georgia, serif; font-size: 30px; }
+.surprise-subtitle { margin: 4px 0 0; color: var(--gold); font-size: 9px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.magic-scene { position: relative; display: flex; height: 112px; align-items: flex-end; justify-content: center; gap: 21px; margin: -4px auto 8px; }
+.tree { position: relative; width: 83px; height: 105px; filter: drop-shadow(0 5px 9px rgba(0,0,0,.22)); }
+.tree-star { position: absolute; z-index: 5; top: -3px; left: 34px; color: #ffe39c; font-size: 19px; text-shadow: 0 0 12px rgba(255,222,144,.9); animation: twinkle 1.8s ease-in-out infinite; }
+.tree-top, .tree-mid, .tree-low { position: absolute; left: 50%; height: 0; transform: translateX(-50%); border-right: solid transparent; border-left: solid transparent; }
+.tree-top { z-index: 3; top: 16px; border-right-width: 25px; border-bottom: 35px solid #4f9a73; border-left-width: 25px; }
+.tree-mid { z-index: 2; top: 34px; border-right-width: 35px; border-bottom: 43px solid #347c5b; border-left-width: 35px; }
+.tree-low { z-index: 1; top: 53px; border-right-width: 43px; border-bottom: 45px solid #286749; border-left-width: 43px; }
+.tree-trunk { position: absolute; z-index: 0; bottom: 0; left: 35px; width: 13px; height: 19px; border-radius: 0 0 3px 3px; background: #9a674b; }
+.ornament { position: absolute; z-index: 4; width: 7px; height: 7px; border-radius: 50%; background: #f4c777; box-shadow: 0 0 7px rgba(244,199,119,.7); }
+.ornament-one { top: 38px; left: 39px; }.ornament-two { top: 60px; left: 22px; background: #f5a4ba; }.ornament-three { top: 69px; right: 21px; }.ornament-four { top: 81px; left: 40px; background: #f5a4ba; }
+.santa { position: relative; width: 67px; height: 86px; margin-bottom: 0; filter: drop-shadow(0 5px 9px rgba(0,0,0,.22)); animation: santa-bob 2.6s ease-in-out infinite; }
+.santa-face { position: absolute; z-index: 2; top: 22px; left: 13px; width: 42px; height: 39px; border-radius: 45% 45% 48% 48%; background: #f4c7a2; }
+.santa-hat { position: absolute; z-index: 3; top: 8px; left: 10px; width: 45px; height: 24px; border-radius: 80% 12% 0 0; transform: rotate(-8deg); background: #d94e69; }
+.santa-hat::before { position: absolute; right: -5px; bottom: -5px; left: -2px; height: 9px; border-radius: 8px; background: #fff1e8; content: ""; }
+.santa-hat::after { position: absolute; top: -5px; right: -4px; width: 10px; height: 10px; border-radius: 50%; background: #fff1e8; content: ""; }
+.santa-eye { position: absolute; top: 15px; width: 3px; height: 4px; border-radius: 50%; background: #432d37; }.eye-left { left: 12px; }.eye-right { right: 12px; }
+.santa-nose { position: absolute; top: 19px; left: 18px; width: 7px; height: 6px; border-radius: 50%; background: #e89786; }
+.santa-beard { position: absolute; z-index: 3; top: 21px; left: 3px; width: 36px; height: 23px; border-radius: 35% 35% 60% 60%; background: #fff4e9; clip-path: polygon(0 0,100% 0,88% 65%,50% 100%,12% 65%); }
+.santa-body { position: absolute; bottom: 0; left: 8px; width: 51px; height: 36px; border: 2px solid rgba(255,245,235,.55); border-radius: 20px 20px 8px 8px; background: #c8445f; }
+.santa-body::before { position: absolute; top: -4px; left: -4px; width: 55px; height: 10px; border-radius: 9px; background: #fff1e8; content: ""; }
+.santa-belt { position: absolute; top: 16px; left: 0; width: 100%; height: 5px; background: #613b3b; }.santa-belt::after { position: absolute; top: -2px; left: 20px; width: 7px; height: 8px; border: 1px solid #f4c777; border-radius: 2px; content: ""; }
+.magic-star { position: absolute; color: #ffdfa0; text-shadow: 0 0 10px rgba(255,222,160,.8); animation: twinkle 1.8s ease-in-out infinite; }.star-one { top: 14px; left: 20%; font-size: 14px; }.star-two { top: 33px; right: 18%; font-size: 18px; animation-delay: .5s; }.star-three { top: 56px; left: 24%; font-size: 10px; animation-delay: 1s; }.magic-heart { position: absolute; top: 24px; right: 21%; color: #f28ba5; font-size: 15px; animation: float-heart 2s ease-in-out infinite; }
+.scene.is-open .gift-button { height: 158px; }
+.scene.is-open .gift-button .gift { transform: translateY(15px) scale(.78); }
+.scene.is-open .gift-lid { transform: translate(9px, -41px) rotate(15deg); opacity: .78; }
+.scene.is-open .gift-bow { transform: translate(18px, -56px) rotate(18deg); opacity: .8; }
+.scene.is-open .gift-hint { opacity: 0; }
+
+.footer { justify-content: center; gap: 14px; font-size: 8px; letter-spacing: .17em; }
+.footer-heart { color: #c76a62; }.footer-snow { color: var(--gold); font-size: 12px; }
+.glow { position: absolute; z-index: -1; width: 5px; height: 5px; border-radius: 50%; background: #e8cc8f; box-shadow: 0 0 12px 3px rgba(232,204,143,.28); animation: twinkle 3s ease-in-out infinite; }
+.glow-one { top: 31%; left: 23%; }.glow-two { top: 39%; right: 24%; animation-delay: 1.3s; }
+.confetti { position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: .48; background-image: radial-gradient(2px 2px at 12% 22%, #efb9c9 50%, transparent 100%), radial-gradient(2px 2px at 78% 16%, #e9c78e 50%, transparent 100%), radial-gradient(2px 2px at 88% 64%, #fff0ea 50%, transparent 100%), radial-gradient(2px 2px at 17% 77%, #e9c78e 50%, transparent 100%), radial-gradient(2px 2px at 69% 86%, #efb9c9 50%, transparent 100%), radial-gradient(2px 2px at 37% 12%, #fff0ea 50%, transparent 100%), radial-gradient(2px 2px at 93% 34%, #efb9c9 50%, transparent 100%); }
+
+@keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes twinkle { 0%, 100% { opacity: .38; transform: scale(.75); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes santa-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+@keyframes float-heart { 0%, 100% { transform: translateY(2px) scale(.9); opacity: .7; } 50% { transform: translateY(-7px) scale(1.12); opacity: 1; } }
+
+@media (max-width: 560px) {
+  .scene { min-height: 100svh; padding: 22px 20px 17px; }
+  .edition { font-size: 7px; letter-spacing: .13em; }
+  .wordmark { font-size: 14px; }
+  .content { padding-top: 20px; padding-bottom: 25px; }
+  h1 { margin-top: 18px; font-size: clamp(39px, 11vw, 54px); }
+  .intro { font-size: 12px; }
+  .gift-button { margin-top: 18px; }
+  .footer { gap: 8px; font-size: 6px; letter-spacing: .12em; }
+}
+@media (max-height: 700px) and (min-width: 561px) {
+  .content { padding: 10px 0; }
+  h1 { margin-top: 13px; font-size: 54px; }
+  .gift-button { height: 205px; margin-top: 3px; }
+  .gift-button .gift { transform: scale(.88); }
+  .scene.is-open .gift-button { height: 145px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="confetti" aria-hidden="true"></div>
+    <div class="glow glow-one" aria-hidden="true"></div>
+    <div class="glow glow-two" aria-hidden="true"></div>
+
+    <header class="topline">
+      <a class="wordmark" href="#home" aria-label="Our anniversary"><span class="wordmark-star">♥</span> our little story</a>
+      <span class="edition">OUR ANNIVERSARY <span>·</span> 2.1</span>
+    </header>
+
+    <section class="content" id="home" aria-labelledby="title">
+      <div class="eyebrow"><span class="eyebrow-line"></span> TWO YEARS & ONE MONTH <span class="eyebrow-line"></span></div>
+      <h1 id="title">A little magic<br><em>for our 2.1.</em></h1>
+      <p class="intro">Two years and one month of us.<br>Tap the gift and let the magic begin.</p>
+
+      <button class="gift-button" id="giftButton" type="button" aria-label="Open your anniversary gift" aria-expanded="false" aria-controls="surprise">
+        <span class="gift-halo" aria-hidden="true"></span>
+        <span class="gift" aria-hidden="true">
+          <span class="gift-bow"><i></i><b></b></span>
+          <span class="gift-lid"><span class="gift-ribbon"></span></span>
+          <span class="gift-box"><span class="gift-ribbon"></span><span class="gift-sparkle sparkle-a">✦</span><span class="gift-sparkle sparkle-b">✧</span></span>
+          <span class="gift-shadow"></span>
+        </span>
+        <span class="gift-hint"><span class="hint-heart">♥</span> OPEN YOUR LOVE NOTE <span class="hint-heart">♥</span></span>
+      </button>
+
+      <div class="surprise" id="surprise" role="status" aria-live="polite" hidden>
+        <div class="magic-scene" aria-hidden="true">
+          <span class="magic-star star-one">✦</span><span class="magic-star star-two">✧</span><span class="magic-star star-three">✦</span>
+          <div class="tree">
+            <span class="tree-star">★</span><span class="tree-top"></span><span class="tree-mid"></span><span class="tree-low"></span>
+            <span class="tree-trunk"></span><i class="ornament ornament-one"></i><i class="ornament ornament-two"></i><i class="ornament ornament-three"></i><i class="ornament ornament-four"></i>
+          </div>
+          <div class="santa"><span class="santa-hat"></span><span class="santa-face"><i class="santa-eye eye-left"></i><i class="santa-eye eye-right"></i><i class="santa-nose"></i><i class="santa-beard"></i></span><span class="santa-body"><i class="santa-belt"></i></span></div>
+          <span class="magic-heart">♥</span>
+        </div>
+        <p class="surprise-title">Happy 2.1</p>
+        <p class="surprise-subtitle">2 years & 1 month together</p>
+      </div>
+    </section>
+
+    <footer class="footer"><span>MADE WITH <span class="footer-heart">♥</span> FOR YOU</span><span class="footer-snow">✦</span><span>HERE’S TO OUR NEXT CHAPTER</span></footer>
+  </main>
+  <script>
+const giftButton = document.querySelector("#giftButton");
+const surprise = document.querySelector("#surprise");
+const scene = document.querySelector(".scene");
+
+giftButton.addEventListener("click", () => {
+  const isOpen = giftButton.getAttribute("aria-expanded") === "true";
+
+  giftButton.setAttribute("aria-expanded", String(!isOpen));
+  giftButton.setAttribute("aria-label", isOpen ? "Open your anniversary gift" : "Close your anniversary gift");
+  scene.classList.toggle("is-open", !isOpen);
+  surprise.hidden = isOpen;
+});
+
+  </script>
+</body>
+</html>
